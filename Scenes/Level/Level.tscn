@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3 uid="uid://cv1rpxpulebb3"]
+
+[ext_resource type="Script" uid="uid://dirdlg4ry6i81" path="res://Scenes/Level/Level.gd" id="1_vbawi"]
+[ext_resource type="Texture2D" uid="uid://ctas285qllyhb" path="res://assets/Purple.png" id="2_3hkb6"]
+[ext_resource type="TileSet" uid="uid://djfsq6s7xgiab" path="res://Resources/LayerTiles.tres" id="3_4dwx7"]
+[ext_resource type="PackedScene" uid="uid://d2w0qxx7j52ey" path="res://Scenes/Player/Player.tscn" id="4_qp1lj"]
+[ext_resource type="PackedScene" uid="uid://bp0cq14pppguc" path="res://Scenes/HUD/Hud.tscn" id="5_k2uda"]
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_vbawi")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_3hkb6")
+stretch_mode = 1
+
+[node name="TileLayers" type="Node2D" parent="."]
+
+[node name="Floor" type="TileMapLayer" parent="TileLayers"]
+tile_set = ExtResource("3_4dwx7")
+
+[node name="Walls" type="TileMapLayer" parent="TileLayers"]
+tile_set = ExtResource("3_4dwx7")
+
+[node name="Targets" type="TileMapLayer" parent="TileLayers"]
+tile_set = ExtResource("3_4dwx7")
+
+[node name="Boxes" type="TileMapLayer" parent="TileLayers"]
+tile_set = ExtResource("3_4dwx7")
+
+[node name="Camera" type="Camera2D" parent="."]
+zoom = Vector2(1.5, 1.5)
+
+[node name="Player" parent="." instance=ExtResource("4_qp1lj")]
+
+[node name="GameUILayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" parent="GameUILayer" instance=ExtResource("5_k2uda")]

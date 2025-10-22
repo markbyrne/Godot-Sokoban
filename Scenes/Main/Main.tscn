@@ -1,0 +1,52 @@
+[gd_scene load_steps=4 format=3 uid="uid://c1eqxfxvb3mod"]
+
+[ext_resource type="Script" uid="uid://codpnggpo1imq" path="res://Scenes/Main/Main.gd" id="1_cmk6n"]
+[ext_resource type="LabelSettings" uid="uid://iubd5adyqn7n" path="res://assets/LG_Title_96.tres" id="1_p8rbg"]
+[ext_resource type="Texture2D" uid="uid://b6ovfo5nkire8" path="res://assets/Gray.png" id="1_qtv3y"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cmk6n")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_qtv3y")
+stretch_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="VBContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "SOKOBAN"
+label_settings = ExtResource("1_p8rbg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelGridContainer" type="GridContainer" parent="MarginContainer/VBContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 6

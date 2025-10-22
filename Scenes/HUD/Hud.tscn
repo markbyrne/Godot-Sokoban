@@ -1,0 +1,111 @@
+[gd_scene load_steps=5 format=3 uid="uid://bp0cq14pppguc"]
+
+[ext_resource type="Script" uid="uid://b0vmyk5cigdgn" path="res://Scenes/HUD/Hud.gd" id="1_acqbe"]
+[ext_resource type="LabelSettings" uid="uid://iubd5adyqn7n" path="res://assets/LG_Title_96.tres" id="1_hv4tk"]
+[ext_resource type="LabelSettings" uid="uid://cax5bcpx5u5rv" path="res://assets/LG_Blue_48.tres" id="2_acqbe"]
+[ext_resource type="LabelSettings" uid="uid://dt4d8t41tnpa1" path="res://assets/GM_white_32.tres" id="3_lkeas"]
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_acqbe")
+
+[node name="GameOverVB" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -343.5
+offset_top = -68.5
+offset_right = 343.5
+offset_bottom = 68.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LevelCompleteLabel" type="Label" parent="GameOverVB"]
+layout_mode = 2
+text = "LEVEL COMPLETE"
+label_settings = ExtResource("1_hv4tk")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HighScoreLabel" type="Label" parent="GameOverVB"]
+visible = false
+layout_mode = 2
+text = "PERSONAL RECORD!"
+label_settings = ExtResource("2_acqbe")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ESCLabel" type="Label" parent="GameOverVB"]
+layout_mode = 2
+text = "Press ESC"
+label_settings = ExtResource("3_lkeas")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+
+[node name="LevelDataVB" type="VBoxContainer" parent="MarginContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+
+[node name="LevelHB" type="HBoxContainer" parent="MarginContainer/LevelDataVB"]
+layout_mode = 2
+
+[node name="LevelLabel" type="Label" parent="MarginContainer/LevelDataVB/LevelHB"]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "LEVEL"
+label_settings = ExtResource("3_lkeas")
+
+[node name="LevelActualLabel" type="Label" parent="MarginContainer/LevelDataVB/LevelHB"]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "0"
+label_settings = ExtResource("3_lkeas")
+horizontal_alignment = 2
+
+[node name="MovesHB" type="HBoxContainer" parent="MarginContainer/LevelDataVB"]
+layout_mode = 2
+
+[node name="MovesLabel" type="Label" parent="MarginContainer/LevelDataVB/MovesHB"]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "MOVES"
+label_settings = ExtResource("3_lkeas")
+
+[node name="MovesActualLabel" type="Label" parent="MarginContainer/LevelDataVB/MovesHB"]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "0"
+label_settings = ExtResource("3_lkeas")
+horizontal_alignment = 2
+
+[node name="BestHB" type="HBoxContainer" parent="MarginContainer/LevelDataVB"]
+layout_mode = 2
+
+[node name="BestLabel" type="Label" parent="MarginContainer/LevelDataVB/BestHB"]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "BEST"
+label_settings = ExtResource("3_lkeas")
+
+[node name="BestActualLabel" type="Label" parent="MarginContainer/LevelDataVB/BestHB"]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "-"
+label_settings = ExtResource("3_lkeas")
+horizontal_alignment = 2

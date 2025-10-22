@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://d2w0qxx7j52ey"]
+
+[ext_resource type="Texture2D" uid="uid://wyy1elxun6vb" path="res://assets/player-idle.png" id="1_s0eop"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s0eop"]
+atlas = ExtResource("1_s0eop")
+region = Rect2(0, 0, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ft8w5"]
+atlas = ExtResource("1_s0eop")
+region = Rect2(33, 0, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h54ih"]
+atlas = ExtResource("1_s0eop")
+region = Rect2(66, 0, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ude3g"]
+atlas = ExtResource("1_s0eop")
+region = Rect2(99, 0, 33, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jmcll"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s0eop")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ft8w5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h54ih")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ude3g")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 7.0
+}]
+
+[node name="Player" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_jmcll")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.68289
+offset = Vector2(17, 11)
